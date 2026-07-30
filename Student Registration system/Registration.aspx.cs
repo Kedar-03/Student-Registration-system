@@ -285,6 +285,26 @@ This is an automated verification email.
 
             try
             {
+                string email = txtEmail.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(email))
+                {
+                    throw new Exception("Please enter an email address.");
+                }
+
+                if (EmailExists(email))
+                {
+                    pnlOTP.Visible = true;
+
+                    lblOTPStatus.ForeColor =
+                        System.Drawing.Color.Red;
+
+                    lblOTPStatus.Text =
+                        "A student is already registered with this Email Address.";
+
+                    return;
+                }
+
                 GenerateAndSendOTP();
 
                 pnlOTP.Visible = true;
@@ -665,7 +685,40 @@ This is an automated verification email.
         // =====================================================
         // REGISTER STUDENT
         // =====================================================
+        // =====================================================
+        // CHECK DUPLICATE EMAIL
+        // =====================================================
 
+        private bool EmailExists(string email)
+        {
+            string connectionString =
+                ConfigurationManager
+                    .ConnectionStrings["StudentDBConnection"]
+                    .ConnectionString;
+
+            const string query =
+                "SELECT TOP 1 1 FROM Students WHERE Email = @Email";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add(
+                        "@Email",
+                        System.Data.SqlDbType.NVarChar,
+                        150
+                    ).Value = email.Trim();
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    return result != null;
+                }
+            }
+        }
         protected void btnRegister_Click(object sender, EventArgs e)
         {
             lblMessage.Text = "";
@@ -833,36 +886,15 @@ This is an automated verification email.
 
                 // Check duplicate email
 
-                using (SqlConnection connection =
-                    new SqlConnection(connectionString))
+                // Check duplicate email
+
+                if (EmailExists(email))
                 {
-                    connection.Open();
+                    ShowError(
+                        "A student is already registered with this Email Address."
+                    );
 
-                    string checkQuery =
-                        "SELECT COUNT(*) FROM Students WHERE Email = @Email";
-
-                    using (SqlCommand checkCommand =
-                        new SqlCommand(checkQuery, connection))
-                    {
-                        checkCommand.Parameters.AddWithValue(
-                            "@Email",
-                            email
-                        );
-
-                        int emailCount =
-                            Convert.ToInt32(
-                                checkCommand.ExecuteScalar()
-                            );
-
-                        if (emailCount > 0)
-                        {
-                            ShowError(
-                                "A student with this email address is already registered."
-                            );
-
-                            return;
-                        }
-                    }
+                    return;
                 }
 
 

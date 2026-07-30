@@ -18,10 +18,18 @@ namespace Student_Registration_system
         {
             if (!IsPostBack)
             {
+                ViewState["SortExpression"] = "StudentID";
+                ViewState["SortDirection"] = "DESC";
                 LoadStudents();
             }
         }
-        private void LoadStudents(string searchTerm = "")
+        private void LoadStudents(
+    string name = "",
+    string email = "",
+    string mobile = "",
+    string gender = "",
+    string sortExpression = "StudentID",
+    string sortDirection = "DESC")
         {
             try
             {
@@ -29,7 +37,6 @@ namespace Student_Registration_system
                     ConfigurationManager
                         .ConnectionStrings["StudentDBConnection"]
                         .ConnectionString;
-
 
                 string query = @"
             SELECT
@@ -45,21 +52,42 @@ namespace Student_Registration_system
                 ProfilePhoto,
                 RegistrationDate
             FROM Students
+            WHERE 1 = 1
         ";
 
+                if (!string.IsNullOrWhiteSpace(name))
+                    query += " AND FullName LIKE @Name";
 
-                if (!string.IsNullOrWhiteSpace(searchTerm))
+                if (!string.IsNullOrWhiteSpace(email))
+                    query += " AND Email LIKE @Email";
+
+                if (!string.IsNullOrWhiteSpace(mobile))
+                    query += " AND MobileNumber LIKE @Mobile";
+
+                if (!string.IsNullOrWhiteSpace(gender))
+                    query += " AND Gender = @Gender";
+
+
+                // Only allow approved sort columns
+                string[] allowedSortColumns =
                 {
-                    query += @"
-                WHERE
-                    FullName LIKE @Search
-                    OR Email LIKE @Search
-                    OR CAST(StudentID AS NVARCHAR(20)) LIKE @Search
-            ";
-                }
+            "StudentID",
+            "FullName",
+            "Email",
+            "RegistrationDate"
+        };
 
+                if (!allowedSortColumns.Contains(sortExpression))
+                    sortExpression = "StudentID";
 
-                query += " ORDER BY StudentID DESC";
+                sortDirection =
+                    sortDirection == "ASC" ? "ASC" : "DESC";
+
+                query +=
+                    " ORDER BY " +
+                    sortExpression +
+                    " " +
+                    sortDirection;
 
 
                 using (SqlConnection connection =
@@ -68,14 +96,40 @@ namespace Student_Registration_system
                     using (SqlCommand command =
                         new SqlCommand(query, connection))
                     {
-
-                        if (!string.IsNullOrWhiteSpace(searchTerm))
+                        if (!string.IsNullOrWhiteSpace(name))
                         {
                             command.Parameters.Add(
-                                "@Search",
+                                "@Name",
                                 SqlDbType.NVarChar,
                                 200
-                            ).Value = "%" + searchTerm.Trim() + "%";
+                            ).Value = "%" + name.Trim() + "%";
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(email))
+                        {
+                            command.Parameters.Add(
+                                "@Email",
+                                SqlDbType.NVarChar,
+                                200
+                            ).Value = "%" + email.Trim() + "%";
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(mobile))
+                        {
+                            command.Parameters.Add(
+                                "@Mobile",
+                                SqlDbType.NVarChar,
+                                50
+                            ).Value = "%" + mobile.Trim() + "%";
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(gender))
+                        {
+                            command.Parameters.Add(
+                                "@Gender",
+                                SqlDbType.NVarChar,
+                                20
+                            ).Value = gender;
                         }
 
 
@@ -87,18 +141,14 @@ namespace Student_Registration_system
 
                             adapter.Fill(table);
 
-
                             gvStudents.DataSource = table;
-
                             gvStudents.DataBind();
-
 
                             lblStudentCount.Text =
                                 table.Rows.Count.ToString();
                         }
                     }
                 }
-
 
                 lblGridMessage.Text = "";
             }
@@ -115,17 +165,72 @@ namespace Student_Registration_system
     object sender,
     EventArgs e)
         {
+            ViewState["SortExpression"] = "StudentID";
+            ViewState["SortDirection"] = "DESC";
+
             LoadStudents(
-                txtSearch.Text.Trim()
+                txtNameSearch.Text.Trim(),
+                txtEmailSearch.Text.Trim(),
+                txtMobileSearch.Text.Trim(),
+                ddlGenderFilter.SelectedValue,
+                "StudentID",
+                "DESC"
             );
         }
         protected void btnResetSearch_Click(
     object sender,
     EventArgs e)
         {
-            txtSearch.Text = "";
+            txtNameSearch.Text = "";
+            txtEmailSearch.Text = "";
+            txtMobileSearch.Text = "";
+
+            ddlGenderFilter.SelectedIndex = 0;
+
+            ViewState["SortExpression"] = "StudentID";
+            ViewState["SortDirection"] = "DESC";
 
             LoadStudents();
+        }
+        protected void gvStudents_Sorting(
+    object sender,
+    GridViewSortEventArgs e)
+        {
+            string previousExpression =
+                ViewState["SortExpression"] as string;
+
+            string previousDirection =
+                ViewState["SortDirection"] as string ?? "ASC";
+
+            string newDirection;
+
+            if (previousExpression == e.SortExpression)
+            {
+                newDirection =
+                    previousDirection == "ASC"
+                    ? "DESC"
+                    : "ASC";
+            }
+            else
+            {
+                newDirection = "ASC";
+            }
+
+            ViewState["SortExpression"] =
+                e.SortExpression;
+
+            ViewState["SortDirection"] =
+                newDirection;
+
+
+            LoadStudents(
+                txtNameSearch.Text.Trim(),
+                txtEmailSearch.Text.Trim(),
+                txtMobileSearch.Text.Trim(),
+                ddlGenderFilter.SelectedValue,
+                e.SortExpression,
+                newDirection
+            );
         }
         protected void btnExport_Click(object sender, EventArgs e)
         {

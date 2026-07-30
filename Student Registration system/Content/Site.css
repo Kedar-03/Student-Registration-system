@@ -2,6 +2,7 @@
    Student Registration
 ================================ */
 
+@import url('bootstrap.min.css');
 .registration-container {
     max-width: 1000px;
     margin: 40px auto;
@@ -1497,6 +1498,1484 @@ textarea.form-control {
     }
 
     .update-actions {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================
+   DARK NAVY BLUE THEME
+   Student Registration & Profile Management System
+========================================================== */
+
+:root {
+    --navy-950: #07111f;
+    --navy-900: #0b172a;
+    --navy-850: #0f1e35;
+    --navy-800: #13243e;
+    --navy-700: #1c3557;
+    --blue-primary: #2563eb;
+    --blue-hover: #1d4ed8;
+    --blue-light: #60a5fa;
+    --page-bg: #f3f6fa;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border: #dbe3ee;
+    --success: #15803d;
+    --danger: #dc2626;
+}
+
+
+/* ==========================================================
+   PAGE
+========================================================== */
+
+html,
+body {
+    background: var(--page-bg);
+    color: var(--text-primary);
+}
+
+body {
+    min-height: 100vh;
+}
+
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+.student-navbar {
+    background: linear-gradient( 135deg, var(--navy-950), var(--navy-800) );
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 18px rgba(7, 17, 31, 0.18);
+}
+
+
+.student-nav-brand {
+    color: #ffffff !important;
+}
+
+    .student-nav-brand:hover {
+        color: #ffffff !important;
+    }
+
+
+.student-nav-link {
+    color: #dbeafe !important;
+}
+
+    .student-nav-link:hover {
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.10);
+    }
+
+
+.nav-login {
+    background: var(--blue-primary) !important;
+    color: #ffffff !important;
+}
+
+    .nav-login:hover {
+        background: var(--blue-hover) !important;
+    }
+
+
+.nav-welcome {
+    color: #94a3b8;
+}
+
+    .nav-welcome span {
+        color: #ffffff;
+    }
+
+
+.nav-logout {
+    background: rgba(220, 38, 38, 0.15) !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    color: #fecaca !important;
+}
+
+    .nav-logout:hover {
+        background: var(--danger) !important;
+        color: #ffffff !important;
+    }
+
+
+/* ==========================================================
+   REGISTRATION PAGE
+========================================================== */
+
+.registration-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(15, 30, 53, 0.08);
+}
+
+
+.registration-header {
+    border-bottom-color: var(--border);
+}
+
+    .registration-header h2 {
+        color: var(--navy-900);
+    }
+
+    .registration-header p {
+        color: var(--text-secondary);
+    }
+
+
+/* ==========================================================
+   FORM LABELS
+========================================================== */
+
+.form-group label,
+.login-form-group label,
+.update-form-group label {
+    color: var(--navy-800);
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   FORM CONTROLS
+========================================================== */
+
+.form-control,
+.login-control,
+.update-control {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: var(--text-primary);
+    border-radius: 8px;
+}
+
+
+    .form-control:focus,
+    .login-control:focus,
+    .update-control:focus {
+        border-color: var(--blue-primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        outline: none;
+    }
+
+
+    .form-control::placeholder,
+    .login-control::placeholder,
+    .update-control::placeholder {
+        color: #94a3b8;
+    }
+
+
+/* ==========================================================
+   PRIMARY BUTTONS
+========================================================== */
+
+.register-btn,
+.student-login-btn,
+.dashboard-edit-btn,
+.save-profile-btn {
+    background: var(--navy-800) !important;
+    color: #ffffff !important;
+    border: none;
+    box-shadow: 0 4px 12px rgba(15, 30, 53, 0.15);
+}
+
+
+    .register-btn:hover,
+    .student-login-btn:hover,
+    .dashboard-edit-btn:hover,
+    .save-profile-btn:hover {
+        background: var(--blue-primary) !important;
+    }
+
+
+/* ==========================================================
+   SECONDARY BUTTONS
+========================================================== */
+
+.clear-btn,
+.cancel-profile-btn,
+.back-dashboard-btn {
+    background: #e8edf4 !important;
+    color: var(--navy-800) !important;
+    border: 1px solid #d5deea !important;
+}
+
+
+    .clear-btn:hover,
+    .cancel-profile-btn:hover,
+    .back-dashboard-btn:hover {
+        background: #dbe3ee !important;
+    }
+
+
+/* ==========================================================
+   LOGIN PAGE
+========================================================== */
+
+.student-login-page {
+    background: linear-gradient( 135deg, #eef3f9 0%, #f8fafc 50%, #e8eef6 100% );
+}
+
+
+.login-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 45px rgba(7, 17, 31, 0.12);
+}
+
+
+.login-header h2 {
+    color: var(--navy-900);
+}
+
+
+.login-header p {
+    color: var(--text-secondary);
+}
+
+
+.login-icon {
+    background: var(--navy-800);
+    color: #ffffff;
+}
+
+
+/* ==========================================================
+   CAPTCHA
+========================================================== */
+
+.captcha-code {
+    background: #edf3fa;
+    border: 1px dashed #7c93b2;
+    color: var(--navy-800);
+}
+
+
+.captcha-refresh {
+    background: var(--navy-800);
+    color: #ffffff;
+}
+
+
+    .captcha-refresh:hover {
+        background: var(--blue-primary);
+    }
+
+
+/* ==========================================================
+   DASHBOARD
+========================================================== */
+
+.dashboard-header h2 {
+    color: var(--navy-900);
+}
+
+
+.dashboard-header p {
+    color: var(--text-secondary);
+}
+
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(15, 30, 53, 0.08);
+}
+
+
+.profile-photo-section {
+    background: linear-gradient( 180deg, var(--navy-900), var(--navy-800) );
+    border-right: none;
+}
+
+
+.profile-name {
+    color: #ffffff;
+}
+
+
+.profile-status {
+    background: rgba(34, 197, 94, 0.15);
+    color: #bbf7d0;
+    border: 1px solid rgba(134, 239, 172, 0.20);
+}
+
+
+.dashboard-profile-photo {
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+.profile-information h3 {
+    color: var(--navy-900);
+}
+
+
+.profile-label {
+    color: #64748b;
+}
+
+
+.profile-value {
+    color: var(--navy-900);
+}
+
+
+.profile-item {
+    border-bottom-color: var(--border);
+}
+
+
+/* ==========================================================
+   UPDATE PROFILE
+========================================================== */
+
+.update-profile-header h2 {
+    color: var(--navy-900);
+}
+
+
+.update-profile-header p {
+    color: var(--text-secondary);
+}
+
+
+.update-profile-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(15, 30, 53, 0.08);
+}
+
+
+.update-photo-section {
+    background: linear-gradient( 180deg, var(--navy-900), var(--navy-800) );
+    border-right: none;
+    color: #ffffff;
+}
+
+
+    .update-photo-section h4 {
+        color: #ffffff;
+    }
+
+
+.photo-note {
+    color: #cbd5e1;
+}
+
+
+.update-profile-photo {
+    border-color: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+.readonly-control {
+    background: #edf1f6 !important;
+    color: #64748b !important;
+    border-color: #d5deea !important;
+}
+
+
+/* ==========================================================
+   STUDENT RECORDS PAGE
+========================================================== */
+
+.students-container,
+.students-card {
+    background: #ffffff;
+}
+
+
+    .students-header h2,
+    .students-container h2 {
+        color: var(--navy-900);
+    }
+
+
+.students-header p {
+    color: var(--text-secondary);
+}
+
+
+/* Toolbar */
+
+.students-toolbar {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 16px rgba(15, 30, 53, 0.06);
+}
+
+
+/* ==========================================================
+   GRIDVIEW
+========================================================== */
+
+.student-grid {
+    background: #ffffff;
+    border-color: var(--border) !important;
+}
+
+
+    .student-grid th {
+        background: var(--navy-800) !important;
+        color: #ffffff !important;
+        border-color: var(--navy-700) !important;
+        font-weight: 600;
+    }
+
+
+    .student-grid td {
+        background: #ffffff;
+        color: #334155;
+        border-color: #e2e8f0 !important;
+    }
+
+
+    .student-grid tr:nth-child(even) td {
+        background: #f8fafc;
+    }
+
+
+    .student-grid tr:hover td {
+        background: #eef4fb;
+    }
+
+
+/* ==========================================================
+   GENERAL TABLES
+========================================================== */
+
+table th {
+    background: var(--navy-800);
+    color: #ffffff;
+}
+
+
+table td {
+    border-color: var(--border);
+}
+
+
+/* ==========================================================
+   SUCCESS / ERROR MESSAGES
+========================================================== */
+
+.success-text {
+    color: var(--success) !important;
+}
+
+
+.error-text {
+    color: var(--danger) !important;
+}
+
+
+.message,
+.login-message,
+.dashboard-message,
+.update-message {
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.site-footer {
+    color: #64748b;
+    border-top-color: var(--border);
+}
+
+
+/* ==========================================================
+   TEXT SELECTION
+========================================================== */
+
+::selection {
+    background: var(--navy-700);
+    color: #ffffff;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 800px) {
+
+    .profile-photo-section,
+    .update-photo-section {
+        border-right: none;
+    }
+}
+
+
+/* ==========================================================
+   PRINT
+   Keep print output white and professional
+========================================================== */
+
+@media print {
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .student-grid th,
+    table th {
+        background: #eeeeee !important;
+        color: #000000 !important;
+    }
+}
+
+/* ==========================================================
+   NAVY PAGE BACKGROUND
+========================================================== */
+
+body {
+    background: #0b172a !important;
+}
+
+/* Main ASP.NET content wrapper */
+.body-content {
+    background: #0b172a !important;
+}
+
+/* Dashboard / Update Profile page areas */
+.dashboard-page,
+.update-profile-page,
+.student-dashboard-page {
+    background: #0b172a !important;
+}
+
+/* Keep the actual form/card white */
+.update-profile-card,
+.profile-card,
+.registration-container,
+.login-card,
+.students-container {
+    background: #ffffff;
+}
+
+/* Heading above the card */
+.update-profile-header h2,
+.dashboard-header h2 {
+    color: #ffffff !important;
+}
+
+.update-profile-header p,
+.dashboard-header p {
+    color: #b8c7dc !important;
+}
+
+/* ==========================================================
+   BULK STUDENT REGISTRATION
+========================================================== */
+
+.bulk-container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 15px 40px;
+}
+
+.bulk-header {
+    margin-bottom: 25px;
+}
+
+    .bulk-header h2 {
+        margin: 0 0 7px;
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .bulk-header p {
+        margin: 0;
+        color: #b8c7dc;
+    }
+
+
+/* MESSAGE */
+
+.bulk-message {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+
+/* CARDS */
+
+.bulk-form-card,
+.bulk-records-card {
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.bulk-form-card {
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+    .bulk-form-card h3 {
+        margin: 0 0 22px;
+        color: #0b172a;
+        font-size: 20px;
+    }
+
+
+/* FORM */
+
+.bulk-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.bulk-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #13243e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bulk-full-width {
+    grid-column: 1 / -1;
+}
+
+.bulk-add-actions {
+    margin-top: 24px;
+}
+
+
+/* BUTTONS */
+
+.bulk-add-btn,
+.bulk-save-btn,
+.bulk-remove-btn,
+.bulk-clear-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bulk-add-btn,
+.bulk-save-btn {
+    background: #13243e;
+    color: #ffffff;
+}
+
+    .bulk-add-btn:hover,
+    .bulk-save-btn:hover {
+        background: #2563eb;
+    }
+
+.bulk-remove-btn {
+    background: #dc2626;
+    color: #ffffff;
+    margin-right: 7px;
+}
+
+    .bulk-remove-btn:hover {
+        background: #b91c1c;
+    }
+
+.bulk-clear-btn {
+    background: #e8edf4;
+    color: #13243e;
+    border: 1px solid #d5deea;
+}
+
+    .bulk-clear-btn:hover {
+        background: #dbe3ee;
+    }
+
+
+/* RECORD CARD */
+
+.bulk-records-card {
+    overflow: hidden;
+}
+
+.bulk-records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #dbe3ee;
+}
+
+    .bulk-records-header h3 {
+        margin: 0 0 5px;
+        color: #0b172a;
+        font-size: 20px;
+    }
+
+    .bulk-records-header p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+.bulk-count {
+    padding: 7px 12px;
+    background: #edf3fa;
+    color: #13243e;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bulk-count {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 95px;
+    padding: 8px 14px;
+    background: #13243e !important;
+    color: #ffffff !important;
+    border: 1px solid #263b5a;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+/* GRID */
+
+.bulk-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bulk-grid {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+    .bulk-grid th {
+        padding: 12px;
+        background: #13243e !important;
+        color: #ffffff !important;
+        text-align: left;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .bulk-grid td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .bulk-grid tr:nth-child(even) td {
+        background: #f8fafc;
+    }
+
+    .bulk-grid tr:hover td {
+        background: #eef4fb;
+    }
+
+
+/* BOTTOM ACTIONS */
+
+.bulk-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    border-top: 1px solid #dbe3ee;
+    background: #f8fafc;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .bulk-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bulk-full-width {
+        grid-column: auto;
+    }
+
+    .bulk-records-header,
+    .bulk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .bulk-actions > div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+    .bulk-remove-btn {
+        margin-right: 0;
+    }
+
+    .bulk-save-btn {
+        width: 100%;
+    }
+}
+/* ==========================================
+   BULK STUDENT REGISTRATION
+   ========================================== */
+
+.bulk-registration-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    color: #0f172a;
+}
+
+.bulk-header {
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dbe3ee;
+}
+
+    .bulk-header h2,
+    .bulk-records-header h3 {
+        margin: 0 0 6px;
+        color: #0b1f3a;
+        font-weight: 700;
+    }
+
+    .bulk-header p,
+    .bulk-records-header p {
+        margin: 0;
+        color: #64748b;
+    }
+
+/* Form */
+
+.bulk-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+    .bulk-form .form-group {
+        margin: 0;
+    }
+
+    .bulk-form .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .bulk-form label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: 600;
+        color: #172033;
+    }
+
+    .bulk-form .form-control {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #ffffff;
+        color: #0f172a;
+        box-sizing: border-box;
+    }
+
+    .bulk-form textarea.form-control {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .bulk-form .form-control:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+/* Add button */
+
+.bulk-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.add-record-btn,
+.remove-record-btn,
+.clear-records-btn,
+.save-all-btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-record-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Temporary records section */
+
+.bulk-records-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #dbe3ee;
+}
+
+.bulk-records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.bulk-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    padding: 8px 14px;
+    background: #0b1f3a;
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* GridView */
+
+.bulk-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bulk-grid {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+    .bulk-grid th {
+        padding: 12px 10px;
+        background: #132b50;
+        color: #ffffff;
+        text-align: left;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .bulk-grid td {
+        padding: 11px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .bulk-grid tr:hover td {
+        background: #f8fafc;
+    }
+
+/* Grid buttons */
+
+.bulk-grid-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.remove-record-btn {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+.clear-records-btn {
+    background: #64748b;
+    color: #ffffff;
+}
+
+.save-all-btn {
+    margin-left: auto;
+    background: #16a34a;
+    color: #ffffff;
+}
+
+    .add-record-btn:hover,
+    .remove-record-btn:hover,
+    .clear-records-btn:hover,
+    .save-all-btn:hover {
+        opacity: 0.9;
+    }
+
+/* Status message */
+
+.bulk-message {
+    display: block;
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .bulk-registration-container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    .bulk-form {
+        grid-template-columns: 1fr;
+    }
+
+        .bulk-form .full-width {
+            grid-column: auto;
+        }
+
+    .bulk-records-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .save-all-btn {
+        margin-left: 0;
+    }
+}
+
+/* =========================================================
+   BULK REGISTRATION - TEMPORARY RECORDS
+   ========================================================= */
+
+.bulk-records-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 25px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    color: #0f172a;
+}
+
+.bulk-records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+    .bulk-records-header h3 {
+        margin: 0 0 5px;
+        font-size: 21px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .bulk-records-header p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+.bulk-count {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #e8f0ff;
+    color: #1d4ed8;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   GRID WRAPPER
+   ============================== */
+
+.bulk-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+
+/* ==============================
+   GRIDVIEW
+   ============================== */
+
+.bulk-grid {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+    .bulk-grid th {
+        background: #173b7a;
+        color: #ffffff;
+        padding: 13px 12px;
+        text-align: left;
+        font-weight: 600;
+        white-space: nowrap;
+        border: none;
+    }
+
+    .bulk-grid td {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: middle;
+        background: #ffffff;
+        color: #334155;
+        white-space: nowrap;
+    }
+
+    .bulk-grid tr:nth-child(even) td {
+        background: #f8fafc;
+    }
+
+    .bulk-grid tr:hover td {
+        background: #eff6ff;
+    }
+
+    .bulk-grid input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+    }
+
+
+    /* Empty GridView message */
+
+    .bulk-grid td[colspan] {
+        text-align: center;
+        padding: 30px;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+
+/* ==============================
+   ACTION BUTTON AREA
+   ============================== */
+
+.bulk-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+    .bulk-actions > div {
+        display: flex;
+        gap: 10px;
+    }
+
+
+/* Remove Selected */
+
+.bulk-remove-btn {
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .bulk-remove-btn:hover {
+        background: #b91c1c;
+    }
+
+
+/* Clear All */
+
+.bulk-clear-btn {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .bulk-clear-btn:hover {
+        background: #e2e8f0;
+    }
+
+
+/* Save All */
+
+.bulk-save-btn {
+    border: none;
+    background: #16a34a;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .bulk-save-btn:hover {
+        background: #15803d;
+    }
+
+
+/* ==============================
+   ADD RECORD BUTTON
+   ============================== */
+
+.bulk-add-actions {
+    margin-top: 20px;
+}
+
+.bulk-add-btn {
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .bulk-add-btn:hover {
+        background: #1d4ed8;
+    }
+
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 768px) {
+
+    .bulk-records-card {
+        padding: 16px;
+    }
+
+    .bulk-records-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bulk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .bulk-actions > div {
+            flex-direction: column;
+        }
+
+    .bulk-remove-btn,
+    .bulk-clear-btn,
+    .bulk-save-btn {
+        width: 100%;
+    }
+}
+
+/* Temporary GridView - make data clearly visible */
+.bulk-grid td {
+    color: #0f172a !important;
+    background-color: #ffffff;
+    font-weight: 500;
+}
+
+/* Alternate rows */
+.bulk-grid tr:nth-child(even) td {
+    background-color: #f8fafc;
+    color: #0f172a !important;
+}
+
+/* Hover */
+.bulk-grid tr:hover td {
+    background-color: #eaf2ff;
+    color: #0b1f3a !important;
+}
+
+/* Keep header text white */
+.bulk-grid th {
+    background-color: #173b7a;
+    color: #ffffff !important;
+}
+
+/* =========================================
+   DASHBOARD - CHANGE PASSWORD BUTTON
+   ========================================= */
+
+.dashboard-password-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .dashboard-password-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+/* ==========================================
+   CHANGE PASSWORD PAGE
+   ========================================== */
+
+.change-password-container {
+    max-width: 600px;
+    margin: 45px auto;
+}
+
+.change-password-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+.change-password-header {
+    margin-bottom: 25px;
+}
+
+    .change-password-header h2 {
+        margin: 0 0 7px;
+        color: #0b1f3a;
+        font-weight: 700;
+    }
+
+    .change-password-header p {
+        margin: 0;
+        color: #64748b;
+    }
+
+.password-form .form-group {
+    margin-bottom: 20px;
+}
+
+.password-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #172033;
+    font-weight: 600;
+}
+
+.password-form .form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+    .password-form .form-control:focus {
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+.password-note {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.password-message {
+    display: block;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.change-password-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.change-password-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .change-password-btn:hover {
+        background: #1d4ed8;
+    }
+
+.password-back-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .password-back-btn:hover {
+        background: #cbd5e1;
+    }
+
+@media (max-width: 650px) {
+    .change-password-container {
+        margin: 25px 12px;
+    }
+
+    .change-password-card {
+        padding: 22px;
+    }
+
+    .change-password-actions {
         flex-direction: column;
     }
 }

@@ -70,6 +70,26 @@
 
     </div>
 
+    <asp:RequiredFieldValidator
+    ID="rfvEmail"
+    runat="server"
+    ControlToValidate="txtEmail"
+    ErrorMessage="Email Address is required."
+    ForeColor="Red"
+    Display="Dynamic"
+    ValidationGroup="Registration">
+</asp:RequiredFieldValidator>
+
+<asp:RegularExpressionValidator
+    ID="revEmail"
+    runat="server"
+    ControlToValidate="txtEmail"
+    ErrorMessage="Please enter a valid Email Address."
+    ForeColor="Red"
+    Display="Dynamic"
+    ValidationGroup="Registration"
+    ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$">
+</asp:RegularExpressionValidator>
 
     <!-- OTP area -->
 

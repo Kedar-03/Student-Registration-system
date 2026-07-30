@@ -24,13 +24,40 @@ namespace Student_Registration_system
         protected global::System.Web.UI.WebControls.Label lblStudentCount;
 
         /// <summary>
-        /// txtSearch control.
+        /// txtNameSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearch;
+        protected global::System.Web.UI.WebControls.TextBox txtNameSearch;
+
+        /// <summary>
+        /// txtEmailSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEmailSearch;
+
+        /// <summary>
+        /// txtMobileSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMobileSearch;
+
+        /// <summary>
+        /// ddlGenderFilter control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGenderFilter;
 
         /// <summary>
         /// btnSearch control.

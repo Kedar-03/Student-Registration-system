@@ -23,55 +23,85 @@
 
 
         <!-- Toolbar -->
-        <div class="students-toolbar">
+       <!-- Advanced Search & Filter -->
+<div class="students-toolbar advanced-toolbar">
 
-            <div class="search-section">
+    <div class="advanced-search-section">
 
-                <asp:TextBox
-                    ID="txtSearch"
-                    runat="server"
-                    CssClass="student-search"
-                    placeholder="Search by name, email or Student ID">
-                </asp:TextBox>
+        <!-- Student Name -->
+        <asp:TextBox
+            ID="txtNameSearch"
+            runat="server"
+            CssClass="student-search"
+            placeholder="Student name">
+        </asp:TextBox>
 
-                <asp:Button
-                    ID="btnSearch"
-                    runat="server"
-                    Text="Search"
-                    CssClass="search-btn"
-                    OnClick="btnSearch_Click" />
+        <!-- Email -->
+        <asp:TextBox
+            ID="txtEmailSearch"
+            runat="server"
+            CssClass="student-search"
+            placeholder="Email address">
+        </asp:TextBox>
 
-                <asp:Button
-                    ID="btnResetSearch"
-                    runat="server"
-                    Text="Reset"
-                    CssClass="reset-btn"
-                    OnClick="btnResetSearch_Click" />
+        <!-- Mobile -->
+        <asp:TextBox
+            ID="txtMobileSearch"
+            runat="server"
+            CssClass="student-search"
+            placeholder="Mobile number">
+        </asp:TextBox>
 
-            </div>
+        <!-- Gender -->
+        <asp:DropDownList
+            ID="ddlGenderFilter"
+            runat="server"
+            CssClass="student-search">
 
+            <asp:ListItem Text="All Genders" Value="" />
+            <asp:ListItem Text="Male" Value="Male" />
+            <asp:ListItem Text="Female" Value="Female" />
+            <asp:ListItem Text="Other" Value="Other" />
 
-            <div class="record-actions">
+        </asp:DropDownList>
 
-                <asp:Button
-                    ID="btnPrint"
-                    runat="server"
-                    Text="Print"
-                    CssClass="print-btn"
-                    CausesValidation="false"
-                    OnClientClick="window.print(); return false;" />
+        <asp:Button
+            ID="btnSearch"
+            runat="server"
+            Text="Apply Filters"
+            CssClass="search-btn"
+            OnClick="btnSearch_Click" />
 
-                <asp:Button
-                    ID="btnExport"
-                    runat="server"
-                    Text="Export to Excel"
-                    CssClass="export-btn"
-                    CausesValidation="false"
-                    OnClick="btnExport_Click" />
+        <asp:Button
+            ID="btnResetSearch"
+            runat="server"
+            Text="Reset Filters"
+            CssClass="reset-btn"
+            OnClick="btnResetSearch_Click" />
 
-            </div>
+    </div>
 
-        </div>
+    <div class="record-actions">
+
+        <asp:Button
+            ID="btnPrint"
+            runat="server"
+            Text="Print"
+            CssClass="print-btn"
+            CausesValidation="false"
+            OnClientClick="window.print(); return false;" />
+
+        <asp:Button
+            ID="btnExport"
+            runat="server"
+            Text="Export to Excel"
+            CssClass="export-btn"
+            CausesValidation="false"
+            OnClick="btnExport_Click" />
+
+    </div>
+
+</div>
 
 
         <!-- Message -->
@@ -86,12 +116,14 @@
         <div class="student-table-wrapper">
 
             <asp:GridView
-                ID="gvStudents"
-                runat="server"
-                AutoGenerateColumns="False"
-                CssClass="student-grid"
-                GridLines="None"
-                EmptyDataText="No student records found.">
+    ID="gvStudents"
+    runat="server"
+    AutoGenerateColumns="False"
+    CssClass="student-grid"
+    GridLines="None"
+    AllowSorting="true"
+    OnSorting="gvStudents_Sorting"
+    EmptyDataText="No student records found.">
 
                 <Columns>
 
@@ -113,12 +145,14 @@
     </asp:TemplateField>
 
     <asp:BoundField
-        DataField="FullName"
-        HeaderText="Student Name" />
+    DataField="FullName"
+    HeaderText="Student Name"
+    SortExpression="FullName" />
 
-    <asp:BoundField
-        DataField="Email"
-        HeaderText="Email Address" />
+   <asp:BoundField
+    DataField="Email"
+    HeaderText="Email Address"
+    SortExpression="Email" />
 
     <asp:BoundField
         DataField="MobileNumber"
@@ -145,9 +179,10 @@
         HeaderText="Semester" />
 
     <asp:BoundField
-        DataField="RegistrationDate"
-        HeaderText="Registration Date"
-        DataFormatString="{0:dd MMM yyyy hh:mm tt}" />
+    DataField="RegistrationDate"
+    HeaderText="Registration Date"
+    SortExpression="RegistrationDate"
+    DataFormatString="{0:dd MMM yyyy hh:mm tt}" />
 
 </Columns>
 

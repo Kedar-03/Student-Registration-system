@@ -1,16 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
+using System.Web;
+using System.Web.UI;
+
 namespace Student_Registration_system
 {
     public partial class Login : System.Web.UI.Page
     {
+        // =====================================================
+        // PAGE LOAD
+        // =====================================================
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -19,11 +21,17 @@ namespace Student_Registration_system
                 Response.Redirect("~/Dashboard.aspx");
                 return;
             }
+
             if (!IsPostBack)
             {
                 GenerateCaptcha();
             }
         }
+
+
+        // =====================================================
+        // GENERATE CAPTCHA
+        // =====================================================
 
         private void GenerateCaptcha()
         {
@@ -32,8 +40,8 @@ namespace Student_Registration_system
 
             char[] captcha = new char[6];
 
-            using (var random =
-                System.Security.Cryptography.RandomNumberGenerator.Create())
+            using (RandomNumberGenerator random =
+                RandomNumberGenerator.Create())
             {
                 byte[] bytes = new byte[6];
 
@@ -57,9 +65,15 @@ namespace Student_Registration_system
             lblCaptcha.Text =
                 captchaCode;
         }
+
+
+        // =====================================================
+        // REFRESH CAPTCHA
+        // =====================================================
+
         protected void btnRefreshCaptcha_Click(
-    object sender,
-    EventArgs e)
+            object sender,
+            EventArgs e)
         {
             txtCaptcha.Text = "";
 
@@ -67,11 +81,18 @@ namespace Student_Registration_system
 
             GenerateCaptcha();
         }
+
+
+        // =====================================================
+        // LOGIN
+        // =====================================================
+
         protected void btnLogin_Click(
-    object sender,
-    EventArgs e)
+            object sender,
+            EventArgs e)
         {
             lblLoginMessage.Text = "";
+
             lblLoginMessage.ForeColor =
                 System.Drawing.Color.Red;
 
@@ -80,15 +101,15 @@ namespace Student_Registration_system
                 txtLoginEmail.Text.Trim();
 
             string password =
-                txtLoginPassword.Text.Trim();
+                txtLoginPassword.Text;
 
             string enteredCaptcha =
                 txtCaptcha.Text.Trim();
 
 
-            // -------------------------------
-            // Basic validation
-            // -------------------------------
+            // =================================================
+            // BASIC VALIDATION
+            // =================================================
 
             if (string.IsNullOrWhiteSpace(email))
             {
@@ -103,27 +124,22 @@ namespace Student_Registration_system
             if (string.IsNullOrWhiteSpace(password))
             {
                 ShowLoginError(
-                    "Please enter your registered mobile number."
+                    "Please enter your password."
                 );
 
                 return;
             }
 
 
-            if (password.Length != 10 ||
-                !IsDigitsOnly(password))
-            {
-                ShowLoginError(
-                    "Password must be your registered 10-digit mobile number."
-                );
-
-                return;
-            }
+            // IMPORTANT:
+            // Do NOT require 10 digits here anymore.
+            // Students with a custom password may use
+            // letters, numbers and symbols.
 
 
-            // -------------------------------
-            // CAPTCHA validation
-            // -------------------------------
+            // =================================================
+            // CAPTCHA VALIDATION
+            // =================================================
 
             if (Session["LoginCaptcha"] == null)
             {
@@ -168,13 +184,13 @@ namespace Student_Registration_system
             }
 
 
-            // CAPTCHA should not be reusable
+            // CAPTCHA cannot be reused
             Session.Remove("LoginCaptcha");
 
 
-            // -------------------------------
-            // Database authentication
-            // -------------------------------
+            // =================================================
+            // DATABASE AUTHENTICATION
+            // =================================================
 
             try
             {
@@ -185,19 +201,41 @@ namespace Student_Registration_system
 
 
                 string query = @"
-            SELECT
-                StudentID,
-                FullName,
-                Email,
-                MobileNumber
-            FROM Students
-            WHERE Email = @Email
-              AND EmailVerified = 1";
+                    SELECT
+                        StudentID,
+                        FullName,
+                        Email,
+                        MobileNumber,
+                        PasswordHash,
+                        PasswordSalt
+                    FROM Students
+                    WHERE Email = @Email
+                      AND EmailVerified = 1";
+
+
+                int studentId = 0;
+
+                string studentName = "";
+
+                string studentEmail = "";
+
+                string storedMobile = "";
+
+                string storedHash = "";
+
+                string storedSalt = "";
 
 
                 using (SqlConnection connection =
                     new SqlConnection(connectionString))
                 {
+                    connection.Open();
+
+
+                    // =========================================
+                    // FIND STUDENT
+                    // =========================================
+
                     using (SqlCommand command =
                         new SqlCommand(query, connection))
                     {
@@ -206,9 +244,6 @@ namespace Student_Registration_system
                             SqlDbType.NVarChar,
                             255
                         ).Value = email;
-
-
-                        connection.Open();
 
 
                         using (SqlDataReader reader =
@@ -226,55 +261,163 @@ namespace Student_Registration_system
                             }
 
 
-                            string storedMobile =
+                            studentId =
+                                Convert.ToInt32(
+                                    reader["StudentID"]
+                                );
+
+
+                            studentName =
+                                Convert.ToString(
+                                    reader["FullName"]
+                                );
+
+
+                            studentEmail =
+                                Convert.ToString(
+                                    reader["Email"]
+                                );
+
+
+                            storedMobile =
                                 Convert.ToString(
                                     reader["MobileNumber"]
                                 );
 
 
-                            string registeredTenDigitMobile =
-                                GetLastTenDigits(storedMobile);
-
-
-                            if (registeredTenDigitMobile != password)
+                            if (reader["PasswordHash"] != DBNull.Value)
                             {
-                                ShowLoginError(
-                                    "Invalid email address or password."
-                                );
-
-                                GenerateCaptcha();
-
-                                return;
+                                storedHash =
+                                    Convert.ToString(
+                                        reader["PasswordHash"]
+                                    );
                             }
 
 
-                            // ---------------------------
-                            // LOGIN SUCCESSFUL
-                            // ---------------------------
-
-                            Session["StudentID"] =
-                                Convert.ToInt32(
-                                    reader["StudentID"]
-                                );
-
-                            Session["StudentName"] =
-                                Convert.ToString(
-                                    reader["FullName"]
-                                );
-
-                            Session["StudentEmail"] =
-                                Convert.ToString(
-                                    reader["Email"]
-                                );
+                            if (reader["PasswordSalt"] != DBNull.Value)
+                            {
+                                storedSalt =
+                                    Convert.ToString(
+                                        reader["PasswordSalt"]
+                                    );
+                            }
                         }
+                    }
+
+
+                    // =========================================
+                    // VERIFY PASSWORD
+                    // =========================================
+
+                    bool passwordValid = false;
+
+
+                    // -----------------------------------------
+                    // Student has changed their password
+                    // -----------------------------------------
+
+                    if (!string.IsNullOrWhiteSpace(storedHash) &&
+                        !string.IsNullOrWhiteSpace(storedSalt))
+                    {
+                        passwordValid =
+                            VerifyPassword(
+                                password,
+                                storedHash,
+                                storedSalt
+                            );
+                    }
+
+                    // -----------------------------------------
+                    // Student has NOT created a password yet
+                    // -----------------------------------------
+
+                    else
+                    {
+                        string registeredTenDigitMobile =
+                            GetLastTenDigits(
+                                storedMobile
+                            );
+
+
+                        passwordValid =
+                            password ==
+                            registeredTenDigitMobile;
+                    }
+
+
+                    // =========================================
+                    // INVALID PASSWORD
+                    // =========================================
+
+                    if (!passwordValid)
+                    {
+                        ShowLoginError(
+                            "Invalid email address or password."
+                        );
+
+                        GenerateCaptcha();
+
+                        return;
+                    }
+
+
+                    // =========================================
+                    // UPDATE LAST LOGIN DATE & TIME
+                    // =========================================
+
+                    string updateLoginQuery = @"
+                        UPDATE Students
+                        SET LastLoginDate = @LastLoginDate
+                        WHERE StudentID = @StudentID";
+
+
+                    using (SqlCommand updateCommand =
+                        new SqlCommand(
+                            updateLoginQuery,
+                            connection))
+                    {
+                        updateCommand.Parameters.Add(
+                            "@LastLoginDate",
+                            SqlDbType.DateTime
+                        ).Value = DateTime.Now;
+
+
+                        updateCommand.Parameters.Add(
+                            "@StudentID",
+                            SqlDbType.Int
+                        ).Value = studentId;
+
+
+                        updateCommand.ExecuteNonQuery();
                     }
                 }
 
+
+                // =================================================
+                // LOGIN SUCCESSFUL
+                // =================================================
+
+                Session["StudentID"] =
+                    studentId;
+
+
+                Session["StudentName"] =
+                    studentName;
+
+
+                Session["StudentEmail"] =
+                    studentEmail;
+
+
+                // =================================================
+                // REDIRECT TO DASHBOARD
+                // =================================================
 
                 Response.Redirect(
                     "~/Dashboard.aspx",
                     false
                 );
+
 
                 Context.ApplicationInstance
                     .CompleteRequest();
@@ -288,19 +431,107 @@ namespace Student_Registration_system
                 GenerateCaptcha();
             }
         }
-        private bool IsDigitsOnly(string value)
+
+
+        // =====================================================
+        // VERIFY HASHED PASSWORD
+        // =====================================================
+
+        private bool VerifyPassword(
+            string enteredPassword,
+            string storedHash,
+            string storedSalt)
         {
-            foreach (char character in value)
+            try
             {
-                if (!char.IsDigit(character))
+                string enteredHash =
+                    HashPassword(
+                        enteredPassword,
+                        storedSalt
+                    );
+
+
+                byte[] enteredBytes =
+                    Convert.FromBase64String(
+                        enteredHash
+                    );
+
+
+                byte[] storedBytes =
+                    Convert.FromBase64String(
+                        storedHash
+                    );
+
+
+                if (enteredBytes.Length !=
+                    storedBytes.Length)
                 {
                     return false;
                 }
-            }
 
-            return true;
+
+                int difference = 0;
+
+
+                for (int i = 0;
+                     i < enteredBytes.Length;
+                     i++)
+                {
+                    difference |=
+                        enteredBytes[i] ^
+                        storedBytes[i];
+                }
+
+
+                return difference == 0;
+            }
+            catch
+            {
+                return false;
+            }
         }
-        private string GetLastTenDigits(string mobile)
+
+
+        // =====================================================
+        // HASH PASSWORD
+        // Must match ChangePassword.aspx.cs exactly
+        // =====================================================
+
+        private string HashPassword(
+            string password,
+            string salt)
+        {
+            byte[] saltBytes =
+                Convert.FromBase64String(
+                    salt
+                );
+
+
+            using (Rfc2898DeriveBytes pbkdf2 =
+                new Rfc2898DeriveBytes(
+                    password,
+                    saltBytes,
+                    100000,
+                    HashAlgorithmName.SHA256))
+            {
+                byte[] hash =
+                    pbkdf2.GetBytes(32);
+
+
+                return Convert.ToBase64String(
+                    hash
+                );
+            }
+        }
+
+
+        // =====================================================
+        // GET LAST 10 DIGITS OF MOBILE NUMBER
+        // Used only for students without a custom password
+        // =====================================================
+
+        private string GetLastTenDigits(
+            string mobile)
         {
             if (string.IsNullOrWhiteSpace(mobile))
             {
@@ -309,6 +540,7 @@ namespace Student_Registration_system
 
 
             string digits = "";
+
 
             foreach (char character in mobile)
             {
@@ -319,7 +551,7 @@ namespace Student_Registration_system
             }
 
 
-            if (digits.Length < 10)
+            if (digits.Length <= 10)
             {
                 return digits;
             }
@@ -329,14 +561,21 @@ namespace Student_Registration_system
                 digits.Length - 10
             );
         }
-        private void ShowLoginError(string message)
+
+
+        // =====================================================
+        // DISPLAY LOGIN ERROR
+        // =====================================================
+
+        private void ShowLoginError(
+            string message)
         {
             lblLoginMessage.ForeColor =
                 System.Drawing.Color.Red;
 
+
             lblLoginMessage.Text =
                 message;
         }
-
     }
 }
