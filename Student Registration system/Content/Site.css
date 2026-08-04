@@ -2979,3 +2979,423 @@ body {
         flex-direction: column;
     }
 }
+
+/*==========================
+ADMIN DASHBOARD
+===========================*/
+
+.admin-dashboard {
+    min-height: 100vh;
+    background: #eef4ff;
+    padding: 45px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+    .admin-header h1 {
+        color: #102a56;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .admin-header p {
+        color: #5f6f8f;
+        font-size: 18px;
+    }
+
+.logout-btn {
+    background: #ff4b4b;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+    .logout-btn:hover {
+        background: #e53935;
+    }
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.12);
+    }
+
+.icon {
+    width: 85px;
+    height: 85px;
+    line-height: 85px;
+    border-radius: 50%;
+    font-size: 38px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.blue {
+    background: #e7efff;
+    color: #3b82f6;
+}
+
+.green {
+    background: #e6f8eb;
+    color: #16a34a;
+}
+
+.orange {
+    background: #fff1df;
+    color: #f59e0b;
+}
+
+.red {
+    background: #ffe8e8;
+    color: #ef4444;
+}
+
+.purple {
+    background: #f0e6ff;
+    color: #9333ea;
+}
+
+.stat-card h4 {
+    color: #1d3557;
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-size: 54px;
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+.green-text {
+    color: #16a34a;
+}
+
+.orange-text {
+    color: #f59e0b;
+}
+
+.red-text {
+    color: #ef4444;
+}
+
+.purple-text {
+    color: #9333ea;
+}
+.approve-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+    .approve-btn:hover {
+        background: #15803d;
+    }
+
+.reject-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    .reject-btn:hover {
+        background: #b91c1c;
+    }
+
+.reject-panel {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+.reset-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+    .reset-btn:hover {
+        background: #1d4ed8;
+    }
+
+.toggle-btn {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+    .toggle-btn:hover {
+        background: #4b5563;
+    }
+
+
+/* ==========================================================
+   ADMIN LOGIN
+========================================================== */
+
+.admin-login-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: #eef2f7;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 20px 45px rgba(0,0,0,.12);
+}
+
+.admin-login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .admin-login-header h2 {
+        margin-bottom: 8px;
+        color: #0f172a;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .admin-login-header p {
+        color: #64748b;
+    }
+
+.admin-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+    .admin-control:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    }
+
+.admin-login-btn {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+    .admin-login-btn:hover {
+        background: #1d4ed8;
+    }
+
+/* ==========================================================
+   ADMIN DASHBOARD
+========================================================== */
+
+.admin-dashboard {
+    max-width: 1400px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .admin-header h2 {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .admin-header p {
+        color: #64748b;
+    }
+
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.dashboard-card {
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    transition: .3s;
+    box-shadow: 0 12px 25px rgba(0,0,0,.12);
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .dashboard-card h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .dashboard-card span {
+        display: block;
+        margin-top: 15px;
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+.total-card {
+    background: #2563eb;
+}
+
+.active-card {
+    background: #10b981;
+}
+
+.inactive-card {
+    background: #64748b;
+}
+
+.pending-card {
+    background: #f59e0b;
+}
+
+.approved-card {
+    background: #16a34a;
+}
+
+.rejected-card {
+    background: #dc2626;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+    .admin-table th {
+        background: #0f172a;
+        color: white;
+        padding: 15px;
+        text-align: left;
+    }
+
+    .admin-table td {
+        padding: 14px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .admin-table tr:hover {
+        background: #f8fafc;
+    }
+
+.approve-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.reject-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.reset-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.active-btn {
+    background: #0891b2;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.inactive-btn {
+    background: #f59e0b;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+@media(max-width:900px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

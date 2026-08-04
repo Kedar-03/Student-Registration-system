@@ -202,15 +202,18 @@ namespace Student_Registration_system
 
                 string query = @"
                     SELECT
-                        StudentID,
-                        FullName,
-                        Email,
-                        MobileNumber,
-                        PasswordHash,
-                        PasswordSalt
-                    FROM Students
-                    WHERE Email = @Email
-                      AND EmailVerified = 1";
+    StudentID,
+    FullName,
+    Email,
+    MobileNumber,
+    PasswordHash,
+    PasswordSalt,
+    ApprovalStatus,
+    AccountStatus,
+    RejectionRemark
+FROM Students
+WHERE Email = @Email
+  AND EmailVerified = 1";
 
 
                 int studentId = 0;
@@ -224,7 +227,11 @@ namespace Student_Registration_system
                 string storedHash = "";
 
                 string storedSalt = "";
+                string approvalStatus = "";
 
+                string accountStatus = "";
+
+                string rejectionRemark = "";
 
                 using (SqlConnection connection =
                     new SqlConnection(connectionString))
@@ -301,9 +308,72 @@ namespace Student_Registration_system
                                         reader["PasswordSalt"]
                                     );
                             }
+                            if (reader["ApprovalStatus"] != DBNull.Value)
+                            {
+                                approvalStatus =
+                                    Convert.ToString(
+                                        reader["ApprovalStatus"]);
+                            }
+
+                            if (reader["AccountStatus"] != DBNull.Value)
+                            {
+                                accountStatus =
+                                    Convert.ToString(
+                                        reader["AccountStatus"]);
+                            }
+
+                            if (reader["RejectionRemark"] != DBNull.Value)
+                            {
+                                rejectionRemark =
+                                    Convert.ToString(
+                                        reader["RejectionRemark"]);
+                            }
                         }
                     }
+                    // =========================================
+                    // APPROVAL STATUS VALIDATION
+                    // =========================================
 
+                    if (approvalStatus == "Pending")
+                    {
+                        ShowLoginError(
+                            "Your registration is pending administrator approval.");
+
+                        GenerateCaptcha();
+
+                        return;
+                    }
+
+                    if (approvalStatus == "Rejected")
+                    {
+                        string message =
+                            "Your registration has been rejected.";
+
+                        if (!string.IsNullOrWhiteSpace(rejectionRemark))
+                        {
+                            message += "<br/><br/>Reason: "
+                                + Server.HtmlEncode(rejectionRemark);
+                        }
+
+                        lblLoginMessage.ForeColor =
+                            System.Drawing.Color.Red;
+
+                        lblLoginMessage.Text = message;
+
+                        GenerateCaptcha();
+
+                        return;
+                    }
+
+                    if (accountStatus == "Inactive")
+                    {
+                        ShowLoginError(
+                            "Your account is inactive. Please contact the administrator.");
+
+                        GenerateCaptcha();
+
+                        return;
+                    }
 
                     // =========================================
                     // VERIFY PASSWORD
