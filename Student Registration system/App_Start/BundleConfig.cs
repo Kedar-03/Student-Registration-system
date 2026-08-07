@@ -13,6 +13,10 @@ namespace Student_Registration_system
         public static void RegisterBundles(BundleCollection bundles)
         {
             RegisterJQueryScriptManager();
+            bundles.Add(new ScriptBundle("~/bundles/bootstrap")
+    .Include("~/Scripts/bootstrap.js"));
+            bundles.Add(new ScriptBundle("~/bundles/bootstrap")
+    .Include("~/Scripts/bootstrap.min.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/WebFormsJs").Include(
                             "~/Scripts/WebForms/WebForms.js",

@@ -202,39 +202,92 @@ WHERE StudentID=@StudentID";
                 .ConnectionStrings["StudentDBConnection"]
                 .ConnectionString;
 
+            string studentName = "";
+            string studentEmail = "";
+
             using (SqlConnection connection =
                 new SqlConnection(connectionString))
             {
                 connection.Open();
 
-                string query = @"
-UPDATE Students
-SET
-ApprovalStatus='Rejected',
-AccountStatus='Inactive',
-RejectionRemark=@Remark,
-RejectedBy=@RejectedBy,
-RejectedDate=GETDATE(),
-LastModifiedDate=GETDATE()
+                // =====================================
+                // Get Student Name & Email
+                // =====================================
+
+                string getStudentQuery = @"
+SELECT
+    FullName,
+    Email
+FROM Students
 WHERE StudentID=@StudentID";
 
-                using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                using (SqlCommand getCommand =
+                    new SqlCommand(getStudentQuery, connection))
                 {
-                    command.Parameters.AddWithValue(
+                    getCommand.Parameters.AddWithValue(
                         "@StudentID",
                         studentId);
 
-                    command.Parameters.AddWithValue(
+                    using (SqlDataReader reader =
+                        getCommand.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            studentName =
+                                Convert.ToString(
+                                    reader["FullName"]);
+
+                            studentEmail =
+                                Convert.ToString(
+                                    reader["Email"]);
+                        }
+                    }
+                }
+
+                // =====================================
+                // Reject Student
+                // =====================================
+
+                string updateQuery = @"
+UPDATE Students
+SET
+    ApprovalStatus='Rejected',
+    AccountStatus='Inactive',
+    RejectionRemark=@Remark,
+    RejectedBy=@RejectedBy,
+    RejectedDate=GETDATE(),
+    LastModifiedDate=GETDATE()
+WHERE StudentID=@StudentID";
+
+                using (SqlCommand updateCommand =
+                    new SqlCommand(updateQuery, connection))
+                {
+                    updateCommand.Parameters.AddWithValue(
+                        "@StudentID",
+                        studentId);
+
+                    updateCommand.Parameters.AddWithValue(
                         "@Remark",
                         remark);
 
-                    command.Parameters.AddWithValue(
+                    updateCommand.Parameters.AddWithValue(
                         "@RejectedBy",
                         Session["AdminName"].ToString());
 
-                    command.ExecuteNonQuery();
+                    updateCommand.ExecuteNonQuery();
                 }
+            }
+
+            // =====================================
+            // Send Rejection Email
+            // =====================================
+
+            if (!string.IsNullOrWhiteSpace(studentEmail))
+            {
+                EmailHelper.SendRejectionEmail(
+                    studentEmail,
+                    studentName,
+                    remark);
             }
         }
         private void ApproveStudent(int studentId)

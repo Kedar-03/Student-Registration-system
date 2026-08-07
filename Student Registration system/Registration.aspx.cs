@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.IO;
 using ClosedXML.Excel;
 
+
 namespace Student_Registration_system
 {
     public partial class Registration : System.Web.UI.Page
@@ -480,9 +481,56 @@ This is an automated verification email.
 
                 ddlDistrict.Items.Clear();
                 ddlDistrict.Items.Add(new ListItem("Select District", ""));
+
+                // Add this line
+                LoadAdvertisement();
             }
         }
+        private void LoadAdvertisement()
+        {
+            string connectionString =
+                ConfigurationManager.ConnectionStrings["StudentDBConnection"].ConnectionString;
 
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = @"
+            SELECT TOP 1
+                Title,
+                Description,
+                ImagePath
+            FROM Advertisements
+            WHERE IsActive = 1
+            ORDER BY DisplayOrder";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    con.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            lblAdvertisementTitle.Text = reader["Title"].ToString();
+                            lblAdvertisementDescription.Text = reader["Description"].ToString();
+                            imgAdvertisement.ImageUrl = reader["ImagePath"].ToString();
+
+                            string script = @"
+window.onload = function () {
+    setTimeout(function () {
+        $('#advertisementModal').modal('show');
+    }, 300);
+};";
+
+                            ClientScript.RegisterStartupScript(
+                                this.GetType(),
+                                "ShowAd",
+                                script,
+                                true);
+                        }
+                    }
+                }
+            }
+        }
         private void LoadCountries()
         {
             ddlCountry.Items.Clear();
@@ -1074,8 +1122,49 @@ This is an automated verification email.
 
                 // Clear form after successful registration
 
-                ClearForm();
+                // -----------------------------------------------------
+                // Send Registration Confirmation Email
+                // -----------------------------------------------------
 
+                try
+                {
+                    EmailHelper.SendRegistrationConfirmation(
+                        email,
+                        txtFullName.Text.Trim(),
+                        studentId,
+                        ddlCourse.SelectedValue
+                    );
+                }
+                catch
+                {
+                    // Registration should still succeed even if email fails
+                }
+
+
+                // -----------------------------------------------------
+                // Send Admin Notification Email
+                // -----------------------------------------------------
+
+                try
+                {
+                    EmailHelper.SendAdminNotification(
+                        txtFullName.Text.Trim(),
+                        email,
+                        ddlCourse.SelectedValue,
+                        studentId
+                    );
+                }
+                catch
+                {
+                    // Ignore email errors
+                }
+
+
+                // -----------------------------------------------------
+                // Clear Form
+                // -----------------------------------------------------
+
+                ClearForm();
 
                 lblMessage.ForeColor =
                     System.Drawing.Color.Green;

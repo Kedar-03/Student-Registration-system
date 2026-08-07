@@ -67,7 +67,23 @@ namespace Student_Registration_system
                         "SELECT COUNT(*) FROM Students WHERE ApprovalStatus='Rejected'");
             }
         }
+        protected async void btnTestEmail_Click(
+    object sender,
+    EventArgs e)
+        {
+            bool sent =
+                await ResendEmailService.SendTestEmail(
+                    "kedar0229@gmail.com");
 
+            if (sent)
+            {
+                Response.Write("<script>alert('Email Sent Successfully');</script>");
+            }
+            else
+            {
+                Response.Write("<script>alert('Email Failed');</script>");
+            }
+        }
         private string ExecuteCount(
             SqlConnection connection,
             string query)

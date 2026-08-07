@@ -6,6 +6,7 @@
     Inherits="Student_Registration_system.Registration" %>
 
 
+
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
     <!-- intl-tel-input CSS -->
@@ -561,5 +562,60 @@
 
     </script>
 
+    <div class="modal fade"
+     id="advertisementModal"
+     tabindex="-1"
+     role="dialog">
 
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal">
+                    &times;
+                </button>
+
+                <h4 class="modal-title">
+                    <asp:Label
+                        ID="lblAdvertisementTitle"
+                        runat="server" />
+                </h4>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <asp:Image
+                    ID="imgAdvertisement"
+                    runat="server"
+                    CssClass="img-responsive center-block"
+                    Width="100%" />
+
+                <br />
+
+                <asp:Label
+                    ID="lblAdvertisementDescription"
+                    runat="server" />
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-default"
+                        data-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 </asp:Content>

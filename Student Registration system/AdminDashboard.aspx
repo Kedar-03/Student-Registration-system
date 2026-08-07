@@ -29,6 +29,11 @@
             CssClass="logout-btn"
             OnClick="btnLogout_Click" />
 
+        <asp:Button
+    ID="btnTestEmail"
+    runat="server"
+    Text="Test Resend"
+    OnClick="btnTestEmail_Click" />
     </div>
 
     <div class="dashboard-cards">
@@ -45,6 +50,47 @@
                 CssClass="stat-number" />
 
         </div>
+
+
+        <hr />
+
+<div class="quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <div class="action-buttons">
+
+        <asp:Button
+            ID="btnStudents"
+            runat="server"
+            Text="Manage Students"
+            CssClass="action-btn"
+            PostBackUrl="~/Students.aspx" />
+
+        <asp:Button
+            ID="btnCandidateApproval"
+            runat="server"
+            Text="Candidate Approval"
+            CssClass="action-btn"
+            PostBackUrl="~/CandidateApproval.aspx" />
+
+        <asp:Button
+            ID="btnCreateAdmin"
+            runat="server"
+            Text="Create Admin"
+            CssClass="action-btn"
+            PostBackUrl="~/CreateAdmin.aspx" />
+
+        <asp:Button
+            ID="btnAdvertisement"
+            runat="server"
+            Text="Advertisement Management"
+            CssClass="action-btn"
+            PostBackUrl="~/AdvertisementManagement.aspx" />
+
+    </div>
+
+</div>
 
         <div class="stat-card">
 
