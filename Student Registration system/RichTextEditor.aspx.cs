@@ -375,8 +375,7 @@ SELECTDocumentContentFROM RichTextDocumentsWHERE DocumentID=@DocumentID";
 
                     connection.Open();
 
-                    object html =
-                        command.ExecuteScalar();
+                    object html = command.ExecuteScalar();
 
                     litPreview.Text =
                         html.ToString();

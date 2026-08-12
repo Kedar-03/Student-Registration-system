@@ -1,18 +1,30 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Configuration;
 using System.Data;
-using System.IO;
 using System.Data.SqlClient;
+using System.IO;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace Student_Registration_system
 {
     public partial class AdvertisementManagement : System.Web.UI.Page
     {
+        private string ConnectionString
+        {
+            get
+            {
+                return ConfigurationManager
+                    .ConnectionStrings["StudentDBConnection"]
+                    .ConnectionString;
+            }
+        }
+
+
+        // ==========================================
+        // PAGE LOAD
+        // ==========================================
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -20,24 +32,30 @@ namespace Student_Registration_system
                 LoadAdvertisements();
             }
         }
+
+
+        // ==========================================
+        // LOAD ADVERTISEMENTS
+        // ==========================================
+
         private void LoadAdvertisements()
         {
-            string connectionString = ConfigurationManager
-                .ConnectionStrings["StudentDBConnection"]
-                .ConnectionString;
+            string query = @"
+                SELECT
+                    AdvertisementID,
+                    Title,
+                    ImagePath,
+                    DisplayOrder,
+                    IsActive
+                FROM Advertisements
+                ORDER BY DisplayOrder ASC, AdvertisementID ASC";
 
-            using (SqlConnection con = new SqlConnection(connectionString))
+
+            using (SqlConnection con =
+                new SqlConnection(ConnectionString))
             {
-                string query = @"SELECT
-                            AdvertisementID,
-                            Title,
-                            ImagePath,
-                            DisplayOrder,
-                            IsActive
-                         FROM Advertisements
-                         ORDER BY DisplayOrder";
-
-                using (SqlDataAdapter da = new SqlDataAdapter(query, con))
+                using (SqlDataAdapter da =
+                    new SqlDataAdapter(query, con))
                 {
                     DataTable dt = new DataTable();
 
@@ -49,71 +67,208 @@ namespace Student_Registration_system
                 }
             }
         }
-        private void DeleteAdvertisement(int advertisementID)
+
+
+        // ==========================================
+        // TOGGLE ACTIVE / INACTIVE
+        // ==========================================
+
+        private void ToggleAdvertisement(
+            int advertisementID)
         {
-            string connectionString =
-                ConfigurationManager.ConnectionStrings["StudentDBConnection"].ConnectionString;
+            string query = @"
+                UPDATE Advertisements
+                SET IsActive =
+                    CASE
+                        WHEN IsActive = 1 THEN 0
+                        ELSE 1
+                    END
+                WHERE AdvertisementID = @AdvertisementID";
 
-            using (SqlConnection con = new SqlConnection(connectionString))
+
+            using (SqlConnection con =
+                new SqlConnection(ConnectionString))
             {
-                // First get image path
-                string imagePath = "";
+                using (SqlCommand cmd =
+                    new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add(
+                        "@AdvertisementID",
+                        SqlDbType.Int).Value =
+                        advertisementID;
 
-                SqlCommand getCmd = new SqlCommand(
-                    "SELECT ImagePath FROM Advertisements WHERE AdvertisementID=@AdvertisementID",
-                    con);
+                    con.Open();
 
-                getCmd.Parameters.AddWithValue("@AdvertisementID", advertisementID);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
 
+
+        // ==========================================
+        // DELETE ADVERTISEMENT
+        // ==========================================
+
+        private void DeleteAdvertisement(
+            int advertisementID)
+        {
+            string imagePath = "";
+
+
+            using (SqlConnection con =
+                new SqlConnection(ConnectionString))
+            {
                 con.Open();
 
-                object result = getCmd.ExecuteScalar();
 
-                if (result != null)
+                // ==================================
+                // GET IMAGE PATH
+                // ==================================
+
+                string getQuery = @"
+                    SELECT ImagePath
+                    FROM Advertisements
+                    WHERE AdvertisementID = @AdvertisementID";
+
+
+                using (SqlCommand getCmd =
+                    new SqlCommand(getQuery, con))
                 {
-                    imagePath = result.ToString();
+                    getCmd.Parameters.Add(
+                        "@AdvertisementID",
+                        SqlDbType.Int).Value =
+                        advertisementID;
+
+                    object result =
+                        getCmd.ExecuteScalar();
+
+                    if (result != null &&
+                        result != DBNull.Value)
+                    {
+                        imagePath =
+                            result.ToString();
+                    }
                 }
 
-                // Delete database record
-                SqlCommand deleteCmd = new SqlCommand(
-                    "DELETE FROM Advertisements WHERE AdvertisementID=@AdvertisementID",
-                    con);
 
-                deleteCmd.Parameters.AddWithValue("@AdvertisementID", advertisementID);
+                // ==================================
+                // DELETE DATABASE RECORD
+                // ==================================
 
-                deleteCmd.ExecuteNonQuery();
+                string deleteQuery = @"
+                    DELETE FROM Advertisements
+                    WHERE AdvertisementID = @AdvertisementID";
 
-                con.Close();
 
-                // Delete image from Uploads folder
-                if (!string.IsNullOrEmpty(imagePath))
+                using (SqlCommand deleteCmd =
+                    new SqlCommand(deleteQuery, con))
                 {
-                    string fullPath = Server.MapPath("~/" + imagePath);
+                    deleteCmd.Parameters.Add(
+                        "@AdvertisementID",
+                        SqlDbType.Int).Value =
+                        advertisementID;
 
+                    deleteCmd.ExecuteNonQuery();
+                }
+            }
+
+
+            // ==================================
+            // DELETE IMAGE FILE
+            // ==================================
+
+            if (!string.IsNullOrWhiteSpace(imagePath))
+            {
+                string fullPath =
+                    Server.MapPath("~/" + imagePath);
+
+                try
+                {
                     if (File.Exists(fullPath))
                     {
                         File.Delete(fullPath);
                     }
                 }
+                catch
+                {
+                    // Database record has already been deleted.
+                    // Image deletion failure should not
+                    // prevent the page from loading.
+                }
             }
         }
-        protected void gvAdvertisements_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            int advertisementID = Convert.ToInt32(e.CommandArgument);
 
-            if (e.CommandName == "EditAdvertisement")
+
+        // ==========================================
+        // GRIDVIEW ROW COMMAND
+        // ==========================================
+
+        protected void gvAdvertisements_RowCommand(
+            object sender,
+            GridViewCommandEventArgs e)
+        {
+            if (e.CommandArgument == null)
             {
-                Response.Redirect("~/AdvertisementAddEdit.aspx?id=" + advertisementID);
+                return;
             }
 
-            else if (e.CommandName == "DeleteAdvertisement")
+
+            int advertisementID;
+
+
+            if (!int.TryParse(
+                e.CommandArgument.ToString(),
+                out advertisementID))
             {
-                DeleteAdvertisement(advertisementID);
+                return;
+            }
+
+
+            // ==================================
+            // EDIT
+            // ==================================
+
+            if (e.CommandName ==
+                "EditAdvertisement")
+            {
+                Response.Redirect(
+                    "~/AdvertisementAddEdit.aspx?id="
+                    + advertisementID);
+
+                return;
+            }
+
+
+            // ==================================
+            // ACTIVATE / DEACTIVATE
+            // ==================================
+
+            if (e.CommandName ==
+                "ToggleAdvertisement")
+            {
+                ToggleAdvertisement(
+                    advertisementID);
 
                 LoadAdvertisements();
+
+                return;
+            }
+
+
+            // ==================================
+            // DELETE
+            // ==================================
+
+            if (e.CommandName ==
+                "DeleteAdvertisement")
+            {
+                DeleteAdvertisement(
+                    advertisementID);
+
+                LoadAdvertisements();
+
+                return;
             }
         }
-        
-       
     }
 }
