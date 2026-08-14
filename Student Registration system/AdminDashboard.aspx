@@ -645,6 +645,14 @@
         }
     }
 
+    .timetable-btn {
+    background: #0891b2 !important;
+}
+
+.timetable-btn:hover {
+    background: #0e7490 !important;
+}
+
 </style>
 
 
@@ -889,39 +897,47 @@
 
         <div class="action-buttons">
 
-
-            <asp:Button
-                ID="btnStudents"
-                runat="server"
-                Text="Manage Students"
-                CssClass="action-btn"
-                PostBackUrl="~/Students.aspx" />
-
-
-            <asp:Button
-                ID="btnCandidateApproval"
-                runat="server"
-                Text="Candidate Approval"
-                CssClass="action-btn"
-                PostBackUrl="~/CandidateApproval.aspx" />
+    <asp:Button
+        ID="btnStudents"
+        runat="server"
+        Text="Manage Students"
+        CssClass="action-btn"
+        PostBackUrl="~/Students.aspx" />
 
 
-            <asp:Button
-                ID="btnCreateAdmin"
-                runat="server"
-                Text="Create Admin"
-                CssClass="action-btn"
-                PostBackUrl="~/CreateAdmin.aspx" />
+    <asp:Button
+        ID="btnCandidateApproval"
+        runat="server"
+        Text="Candidate Approval"
+        CssClass="action-btn"
+        PostBackUrl="~/CandidateApproval.aspx" />
 
 
-            <asp:Button
-                ID="btnAdvertisement"
-                runat="server"
-                Text="Advertisement Management"
-                CssClass="action-btn"
-                PostBackUrl="~/AdvertisementManagement.aspx" />
+    <asp:Button
+        ID="btnCreateAdmin"
+        runat="server"
+        Text="Create Admin"
+        CssClass="action-btn"
+        PostBackUrl="~/CreateAdmin.aspx" />
 
-        </div>
+
+    <asp:Button
+        ID="btnAdvertisement"
+        runat="server"
+        Text="Advertisement Management"
+        CssClass="action-btn"
+        PostBackUrl="~/AdvertisementManagement.aspx" />
+
+
+    <asp:Button
+        ID="btnTimetable"
+        runat="server"
+        Text="Timetable Management"
+        CssClass="action-btn timetable-btn"
+        PostBackUrl="~/TimetableManagement.aspx" />
+
+</div>
+
 
     </div>
 

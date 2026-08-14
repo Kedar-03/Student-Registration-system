@@ -174,6 +174,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="AcademicSetup.aspx" />
     <Content Include="AdminDashboard.aspx" />
     <Content Include="AdminLogin.aspx" />
     <Content Include="AdvertisementAddEdit.aspx" />
@@ -203,9 +204,11 @@
     <Content Include="CreateAdmin.aspx" />
     <Content Include="Dashboard.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="FacultyAvailability.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="FeeAdjustment.aspx" />
     <Content Include="FeeStructure.aspx" />
+    <Content Include="GenerateTimetable.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
     <Content Include="Login.aspx" />
@@ -213,6 +216,8 @@
     <Content Include="Registration.aspx" />
     <Content Include="RichTextEditor.aspx" />
     <Content Include="RichTextEditorQuill.aspx" />
+    <Content Include="RoomAvailability.aspx" />
+    <Content Include="RoomManagement.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -241,6 +246,8 @@
     <Content Include="Content\bootstrap-grid.rtl.css.map" />
     <Content Include="Content\bootstrap-grid.min.css.map" />
     <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="ViewTimetable.aspx" />
+    <Content Include="WorkingSchedule.aspx" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -272,6 +279,7 @@
     <Content Include="Site.Master" />
     <Content Include="StudentFeeDemand.aspx" />
     <Content Include="Students.aspx" />
+    <Content Include="TimetableManagement.aspx" />
     <Content Include="UpdateProfile.aspx" />
     <Content Include="UploadImage.aspx" />
     <Content Include="ViewSwitcher.ascx" />
@@ -280,6 +288,13 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AcademicSetup.aspx.cs">
+      <DependentUpon>AcademicSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AcademicSetup.aspx.designer.cs">
+      <DependentUpon>AcademicSetup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="AdminDashboard.aspx.cs">
       <DependentUpon>AdminDashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -367,6 +382,13 @@
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
     <Compile Include="EmailHelper.cs" />
+    <Compile Include="FacultyAvailability.aspx.cs">
+      <DependentUpon>FacultyAvailability.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FacultyAvailability.aspx.designer.cs">
+      <DependentUpon>FacultyAvailability.aspx</DependentUpon>
+    </Compile>
     <Compile Include="FeeAdjustment.aspx.cs">
       <DependentUpon>FeeAdjustment.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -380,6 +402,13 @@
     </Compile>
     <Compile Include="FeeStructure.aspx.designer.cs">
       <DependentUpon>FeeStructure.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GenerateTimetable.aspx.cs">
+      <DependentUpon>GenerateTimetable.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GenerateTimetable.aspx.designer.cs">
+      <DependentUpon>GenerateTimetable.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -428,6 +457,20 @@
     <Compile Include="RichTextEditorQuill.aspx.designer.cs">
       <DependentUpon>RichTextEditorQuill.aspx</DependentUpon>
     </Compile>
+    <Compile Include="RoomAvailability.aspx.cs">
+      <DependentUpon>RoomAvailability.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RoomAvailability.aspx.designer.cs">
+      <DependentUpon>RoomAvailability.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RoomManagement.aspx.cs">
+      <DependentUpon>RoomManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RoomManagement.aspx.designer.cs">
+      <DependentUpon>RoomManagement.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -456,6 +499,13 @@
     <Compile Include="Students.aspx.designer.cs">
       <DependentUpon>Students.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TimetableManagement.aspx.cs">
+      <DependentUpon>TimetableManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TimetableManagement.aspx.designer.cs">
+      <DependentUpon>TimetableManagement.aspx</DependentUpon>
+    </Compile>
     <Compile Include="UpdateProfile.aspx.cs">
       <DependentUpon>UpdateProfile.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -476,6 +526,20 @@
     </Compile>
     <Compile Include="ViewSwitcher.ascx.designer.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewTimetable.aspx.cs">
+      <DependentUpon>ViewTimetable.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewTimetable.aspx.designer.cs">
+      <DependentUpon>ViewTimetable.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkingSchedule.aspx.cs">
+      <DependentUpon>WorkingSchedule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WorkingSchedule.aspx.designer.cs">
+      <DependentUpon>WorkingSchedule.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
